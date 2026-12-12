@@ -214,6 +214,8 @@ form.reg.inline{gap:16px}
   .reg-grid{grid-template-columns:1fr;grid-template-areas:"intro" "form" "next"}
 }
 
+.join-head{max-width:760px;margin-bottom:-16px}
+
 /* Footer */
 .site-footer{border-top:1px solid var(--line)}
 .site-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:40px;padding-bottom:40px;font-size:14px;color:var(--faint)}
