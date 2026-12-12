@@ -159,8 +159,14 @@ details.more p{margin-top:12px;line-height:1.7}
 .band .field input[type=text],.band .field input[type=email],.band .field input[type=tel],.band .field input[type=number],.band .field select,.band .field textarea{background:#22201b}
 
 /* Who this is for */
-.who-for{display:flex;flex-direction:column;gap:20px;padding-bottom:96px}
-.who-for .big,.after .big{font-family:var(--serif);font-style:italic;font-size:36px;line-height:1.3;color:var(--cream)}
+.intro-pair{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:64px;align-items:start;padding-bottom:96px}
+.invite-col{gap:24px;max-width:680px}
+.who-for{display:flex;flex-direction:column;gap:16px;padding:32px;border:1px solid var(--line);border-radius:16px;background:var(--card);margin-top:38px}
+.who-for .big{font-size:28px}
+@media (max-width:860px){.intro-pair{grid-template-columns:1fr;gap:40px}.who-for{margin-top:0}}
+.who-for .big,.after .big{font-family:var(--serif);font-style:italic;line-height:1.3;color:var(--cream)}
+.after .big{font-size:36px}
+.who-for .big{font-size:28px}
 
 /* Three threads: numerals in the margin, no boxes */
 .threadlist .card{background:none;border:0;border-radius:0;padding:0 0 0 24px;border-left:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;column-gap:20px;row-gap:10px;align-items:baseline}
@@ -238,8 +244,10 @@ form.reg.inline{gap:16px}
   .nav a:not(.pill){display:none}
   .topbar .nav a:not(.pill){display:inline}
   .section{padding-top:72px;padding-bottom:72px}
-  .after .big,.who-for .big{font-size:28px}
-  .who-for{padding-bottom:72px}
+  .after .big{font-size:28px}
+  .who-for .big{font-size:24px}
+  .who-for{padding:24px}
+  .intro-pair{padding-bottom:72px}
   .hero .lede br{display:none}
   .faq summary{font-size:21px}
   .timeline .day{font-size:21px}
