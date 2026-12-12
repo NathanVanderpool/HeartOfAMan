@@ -74,7 +74,7 @@ p{margin:0}
 /* Testimonials */
 .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px}
 .quotes figure{margin:0;display:flex;flex-direction:column;gap:20px}
-.quotes blockquote{margin:0;font-family:var(--serif);font-style:italic;font-size:26px;line-height:1.4;color:var(--cream)}
+.quotes blockquote{flex:1;margin:0;font-family:var(--serif);font-style:italic;font-size:26px;line-height:1.4;color:var(--cream)}
 .quotes blockquote p + p{margin-top:16px}
 .quotes figcaption{font-size:15px;color:var(--amber)}
 .quotes figcaption.who{display:flex;align-items:center;gap:14px}
