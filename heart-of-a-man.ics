@@ -1,0 +1,57 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Nathan Vanderpool//The Heart of a Man//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:The Heart of a Man
+BEGIN:VTIMEZONE
+TZID:Europe/Berlin
+BEGIN:STANDARD
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:heart-of-a-man-2027-fri@nathanvanderpool.github.io
+DTSTAMP:20261212T120000Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Berlin:20270219T180000
+DTEND;TZID=Europe/Berlin:20270219T210000
+SUMMARY:The Heart of a Man · Friday evening
+LOCATION:Bonn (venue to follow)
+DESCRIPTION:We arrive\, meet each other\, and open the circle. Men's retreat weekend with Nathan Vanderpool\, James Cooke and Gabriel Beeby. https://nathanvanderpool.github.io/HeartOfAMan/
+URL:https://nathanvanderpool.github.io/HeartOfAMan/
+END:VEVENT
+BEGIN:VEVENT
+UID:heart-of-a-man-2027-sat@nathanvanderpool.github.io
+DTSTAMP:20261212T120000Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Berlin:20270220T090000
+DTEND;TZID=Europe/Berlin:20270220T190000
+SUMMARY:The Heart of a Man · Saturday
+LOCATION:Bonn (venue to follow)
+DESCRIPTION:The long day\, with circle work\, breath\, song\, and silence. Men's retreat weekend with Nathan Vanderpool\, James Cooke and Gabriel Beeby. https://nathanvanderpool.github.io/HeartOfAMan/
+URL:https://nathanvanderpool.github.io/HeartOfAMan/
+END:VEVENT
+BEGIN:VEVENT
+UID:heart-of-a-man-2027-sun@nathanvanderpool.github.io
+DTSTAMP:20261212T120000Z
+SEQUENCE:0
+DTSTART;TZID=Europe/Berlin:20270221T090000
+DTEND;TZID=Europe/Berlin:20270221T120000
+SUMMARY:The Heart of a Man · Sunday morning
+LOCATION:Bonn (venue to follow)
+DESCRIPTION:We gather what we've found and close the circle. Men's retreat weekend with Nathan Vanderpool\, James Cooke and Gabriel Beeby. https://nathanvanderpool.github.io/HeartOfAMan/
+URL:https://nathanvanderpool.github.io/HeartOfAMan/
+END:VEVENT
+END:VCALENDAR

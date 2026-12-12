@@ -18,6 +18,27 @@
 <link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "The Heart of a Man",
+  "description": "A men's retreat weekend in Bonn with Nathan Vanderpool, James Cooke and Gabriel Beeby. Twelve men, held in English.",
+  "startDate": "2027-02-19T18:00:00+01:00",
+  "endDate": "2027-02-21T12:00:00+01:00",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "inLanguage": "en",
+  "location": {"@type": "Place", "name": "Bonn (venue to be announced)", "address": {"@type": "PostalAddress", "addressLocality": "Bonn", "addressCountry": "DE"}},
+  "image": "https://nathanvanderpool.github.io/HeartOfAMan/images/og.jpg",
+  "organizer": {"@type": "Person", "name": "Nathan Vanderpool", "email": "nathanvanderpoolphd@gmail.com", "url": "https://nathanvanderpool.github.io/HeartOfAMan/"},
+  "performer": [{"@type": "Person", "name": "Nathan Vanderpool"}, {"@type": "Person", "name": "James Cooke"}, {"@type": "Person", "name": "Gabriel Beeby"}],
+  "offers": [
+    {"@type": "Offer", "name": "Early bird", "price": "380", "priceCurrency": "EUR", "validThrough": "2027-01-15T23:59:59+01:00", "availability": "https://schema.org/LimitedAvailability", "url": "https://nathanvanderpool.github.io/HeartOfAMan/#register"},
+    {"@type": "Offer", "name": "Regular", "price": "450", "priceCurrency": "EUR", "validFrom": "2027-01-16T00:00:00+01:00", "availability": "https://schema.org/LimitedAvailability", "url": "https://nathanvanderpool.github.io/HeartOfAMan/#register"}
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -47,12 +68,12 @@
     <a class="btn" href="#register">Reserve one of twelve places</a>
     <a class="btn btn-ghost" href="#invitation">Read the invitation</a>
   </div>
-  <p class="deal">€380 until January 15, then €450 · Friday evening to Sunday noon<span class="left" data-places hidden></span></p>
+  <p class="deal"><span data-price-line>€380 until January 15, then €450</span> · Friday evening to Sunday noon<span class="eb" data-earlybird hidden></span><span class="left" data-places hidden></span></p>
 </section>
 
 <figure class="wrap circle-photo">
   <img src="images/Balcony.jpeg" alt="James and Nathan, seen from behind, talking on a balcony above a Berlin street" width="1536" height="1024">
-  <figcaption>James and Nathan on a break during our Berlin retreat</figcaption>
+  <figcaption>James and Nathan connecting through the heart</figcaption>
 </figure>
 
 <section id="invitation" class="wrap narrow stack invite">
@@ -63,12 +84,18 @@
   <p class="body">The Heart of a Man grows out of Cleaning Up Power, the retreats we've held in Berlin. That work asked what clean masculine power could look like. This round in Bonn turns toward the place power is supposed to serve.</p>
 </section>
 
+<section class="wrap narrow who-for">
+  <p class="eyebrow">Who this is for</p>
+  <p class="big">For men who are longing to reconnect with themselves and with the world around them, and who are ready to take a long, honest look at what's holding them back.</p>
+  <p class="body">The men who join us range from their early twenties to their sixties. Some are German, and some come from all over the world.</p>
+</section>
+
 <section class="wrap stack threads">
   <div class="stack head">
     <p class="eyebrow">What we'll explore</p>
     <h2>Three threads we'll follow</h2>
   </div>
-  <div class="grid-3">
+  <div class="grid-3 threadlist">
     <div class="card"><span class="num">I</span><h3>Strength &amp; tenderness</h3><p>We'll look at these supposed opposites, and what happens when a man lets them sit in the same body.</p></div>
     <div class="card"><span class="num">II</span><h3>Witnessing wisdom</h3><p>We often know much more than we can say. And words often distort that direct experience. We'll slow down enough to listen to what our hearts are saying.</p></div>
     <div class="card"><span class="num">III</span><h3>Honest belonging</h3><p>Plenty of men have no place to be honest with other men. For one weekend, we'll build one and see what it asks of us.</p></div>
@@ -82,10 +109,20 @@
       <h2>Speaking, singing, and silence</h2>
       <p class="body">The weekend moves between sitting in circle and getting out of our heads. We'll speak and listen, work with meditation and breath, perhaps draw and move, and sing simple songs together that hold what words can't. There will be stretches of silence and time to digest in conversation.</p>
       <p class="body">You don't need any experience with retreats, singing, or men's work. You only need to be willing to show up as you are and to take the other men seriously.</p>
+      <div class="player">
+        <img src="images/art-sanctuary.jpg" alt="" width="64" height="64">
+        <button type="button" class="play" id="playBtn" aria-label="Play or pause Sanctuary"><span class="ico-play" aria-hidden="true"></span><span class="ico-pause" aria-hidden="true"><i></i><i></i></span></button>
+        <div class="pinfo">
+          <div class="ptitle">Listen to <strong>Sanctuary</strong></div>
+          <div class="psub">One of the songs we'll sing together, with Anne and Jake</div>
+          <div class="pbar"><span id="tCur">0:00</span><input id="scrub" type="range" min="0" max="1000" value="0" step="1" aria-label="Position in the song"><span id="tDur">0:00</span></div>
+        </div>
+        <audio id="chant" src="audio/Sanctuary.mp3" preload="none"></audio>
+      </div>
     </div>
     <ol class="timeline" aria-label="Schedule">
-      <li><span class="day">Friday, February 19</span><span class="time">6 – 9 pm</span><span class="what">We arrive, meet each other, and open the circle.</span></li>
-      <li><span class="day">Saturday, February 20</span><span class="time">9 am – 7 pm</span><span class="what">The long day, with circle work, breath, song, and silence.</span></li>
+      <li><span class="day">Friday, February 19</span><span class="time">6 – 9 pm</span><span class="what">We arrive, meet each other, and open the circle. You'll take a small practice home for the night.</span></li>
+      <li><span class="day">Saturday, February 20</span><span class="time">9 am – 7 pm</span><span class="what">The long day, with circle work, breath, song, and silence. You'll take a question home for the night.</span></li>
       <li><span class="day">Sunday, February 21</span><span class="time">9 am – 12 pm</span><span class="what">We gather what we've found and close the circle.</span></li>
       <li class="later"><span class="day">About two weeks later</span><span class="time">One afternoon</span><span class="what">A follow-up circle. We'll agree on the date together.</span></li>
     </ol>
@@ -163,7 +200,7 @@
       <div class="fact"><span class="k">When</span><span class="v">February 19–21, 2027</span><span class="s">Friday 6 pm to Sunday 12 pm, plus a follow-up afternoon.</span></div>
       <div class="fact"><span class="k">Where</span><span class="v">Bonn</span><span class="s">The venue will be announced soon. Registered men hear first.</span></div>
       <div class="fact"><span class="k">Group</span><span class="v">12 men, no more</span><span class="s">The cap is firm so the circle stays close.<span class="left-inline" data-places hidden></span></span></div>
-      <div class="fact"><span class="k">Contribution</span><span class="v">€450</span><span class="s">€380 early bird until January 15. For the whole weekend and the follow-up circle. Held in English.</span></div>
+      <div class="fact"><span class="k">Contribution</span><span class="v">€450</span><span class="s">€380 early bird until January 15. For the whole weekend and the follow-up circle. Held in English.<span class="left-inline" data-earlybird hidden></span></span></div>
     </div>
   </div>
 </section>
@@ -180,6 +217,7 @@
     <details><summary>What if things get emotional?</summary><p>They often do, and that's welcome. Between the three of us we have many years of experience sitting with men through strong feelings, and you set your own pace. You can sit out any exercise, and you never have to share more than you want to.</p></details>
     <details><summary>My English isn't perfect.</summary><p>That's fine. The weekend is held in English, but nobody's grading you. If a word won't come, say it in German and someone will help.</p></details>
     <details><summary>I won't know anyone.</summary><p>That's common, and the weekend is built for it. Most men arrive knowing one or two people at most.</p></details>
+    <details><summary>What do you ask of the men who come?</summary><p>Three things. Keep what other men share in the circle to yourself. Keep your phone away during the sessions. And come to all three sessions, from Friday evening to Sunday noon, so the circle stays whole.</p></details>
     <details><summary>Where do I sleep and eat?</summary><p>For now the retreat is non-residential, so you sleep at home or wherever you're staying in Bonn. We're discussing a residential option and will let registered men know if that changes. We'll send details about food along with the venue.</p></details>
     <details><summary>What if I can't come after all?</summary><p>You get a full refund if you cancel by February 5, 2027. After that, you're welcome to pass your place to another man. The details are in our <a href="terms.html">terms and refund policy</a>.</p></details>
   </div>
@@ -235,6 +273,17 @@
           <div class="field"><label for="body">Anything about your body or health we should know for movement and breath work?</label><span class="hint">Optional. Share only what you're comfortable sharing.</span><textarea id="body" name="body" maxlength="2000" style="min-height:80px"></textarea></div>
           <div class="field"><label for="note">Anything else?</label><span class="hint">Optional.</span><textarea id="note" name="note" maxlength="2000" style="min-height:80px"></textarea></div>
 
+          <div class="field">
+            <label for="sponsor">Help another man come <span class="opt">(optional)</span></label>
+            <span class="hint">Anything you add goes toward a place for a man who couldn't otherwise afford it.</span>
+            <select id="sponsor" name="sponsor">
+              <option value="0" selected>Not this time</option>
+              <option value="50">Add €50</option>
+              <option value="100">Add €100</option>
+              <option value="190">Add €190, half a place</option>
+            </select>
+          </div>
+
           <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           <label class="check"><input type="checkbox" id="terms" name="terms" required><span>I've read the <a href="terms.html" target="_blank">terms and refund policy</a> and the <a href="privacy.html" target="_blank">privacy policy</a>, and I understand this retreat isn't therapy.</span></label>
           <button class="btn" type="submit" id="submit">Register and pay</button>
@@ -244,6 +293,23 @@
       </div>
     </div>
   </div>
+</section>
+
+<section id="next" class="wrap section narrow stack" style="gap:20px">
+  <p class="eyebrow">Can't make it this time?</p>
+  <h2>We'll tell you about the next one</h2>
+  <p class="body">Leave your name and email, and we'll write to you when the next Heart of a Man is planned. Nothing else, and you can say stop at any time.</p>
+  <form id="interest" class="reg inline" novalidate>
+    <div class="row3">
+      <div class="field"><label for="iname">Name</label><input id="iname" name="name" type="text" autocomplete="name" maxlength="120" required></div>
+      <div class="field"><label for="iemail">Email</label><input id="iemail" name="email" type="email" autocomplete="email" maxlength="200" required></div>
+      <div class="field"><label for="icity">City <span class="opt">(optional)</span></label><input id="icity" name="city" type="text" autocomplete="address-level2" maxlength="120"></div>
+    </div>
+    <div class="hp" aria-hidden="true"><label for="iwebsite">Leave this empty</label><input id="iwebsite" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <label class="check"><input type="checkbox" id="iconsent" name="consent"><span>Yes, you may email me about the next Heart of a Man. (<a href="privacy.html" target="_blank">Privacy policy</a>)</span></label>
+    <div><button class="btn btn-ghost" type="submit" id="isubmit">Keep me posted</button></div>
+    <p class="form-msg" id="imsg" role="status" aria-live="polite"></p>
+  </form>
 </section>
 </main>
 

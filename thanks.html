@@ -21,6 +21,14 @@
   <p id="lead">Your payment went through, and Stripe will send you a receipt by email.</p>
   <p id="sepa" hidden>You paid by bank debit (SEPA), which takes a few working days to clear. Your place is held in the meantime, and we'll only be in touch if something goes wrong.</p>
   <p id="call" hidden>Because you found the retreat on your own, one of us will get in touch in the next few days to set up a short call. If it turns out the retreat isn't a good fit, we'll refund your payment in full.</p>
+  <div class="cal">
+    <p class="eyebrow" style="margin-bottom:12px">Put it in your calendar</p>
+    <div class="cal-btns">
+      <a id="calPrimary" class="btn" href="heart-of-a-man.ics">Add to my calendar</a>
+      <a id="calGoogle" class="btn btn-ghost" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=The+Heart+of+a+Man&amp;dates=20270219T180000%2F20270221T120000&amp;ctz=Europe%2FBerlin&amp;location=Bonn+%28venue+to+follow%29&amp;details=Friday+6%E2%80%939+pm%2C+Saturday+9+am%E2%80%937+pm%2C+Sunday+9+am%E2%80%9312+pm.+https%3A%2F%2Fnathanvanderpool.github.io%2FHeartOfAMan%2F" target="_blank" rel="noopener">Google Calendar</a>
+    </div>
+    <p class="price-line" style="margin-top:12px">Other calendars (Outlook, Thunderbird …): <a href="heart-of-a-man.ics" download>download the calendar file</a>. It has the three sessions separately.</p>
+  </div>
   <p>We'll write to you once the venue in Bonn is confirmed, and again with practical details in the week before the retreat. If you have a question before then, write to <a href="mailto:nathanvanderpoolphd@gmail.com">nathanvanderpoolphd@gmail.com</a> or message Nathan on WhatsApp or Telegram at +49 176 54622093.</p>
   <p>We're glad you're coming.</p>
   <p style="margin-top:32px">Nathan, James, and Gabriel</p>
@@ -42,6 +50,21 @@
     if (s.paymentStatus === 'unpaid') { document.getElementById('lead').hidden = true; document.getElementById('sepa').hidden = false; }
     if (s.fitCall) document.getElementById('call').hidden = false;
   }).catch(function () {});
+})();
+</script>
+<script>
+(function () {
+  var ua = navigator.userAgent || '', p = document.getElementById('calPrimary'), g = document.getElementById('calGoogle');
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  var isMac = /Macintosh/i.test(ua) && !isIOS;
+  if (isIOS || isMac) {
+    // webcal: hands the file straight to Apple Calendar, even from in-app browsers like WhatsApp or Telegram.
+    p.setAttribute('href', 'webcal://nathanvanderpool.github.io/HeartOfAMan/heart-of-a-man.ics');
+    p.textContent = isMac ? 'Add to Apple Calendar' : 'Add to iPhone Calendar';
+  } else if (/Android/i.test(ua)) {
+    p.setAttribute('href', g.getAttribute('href')); p.setAttribute('target', '_blank'); p.setAttribute('rel', 'noopener');
+    p.textContent = 'Add to Google Calendar'; g.style.display = 'none';
+  }
 })();
 </script>
 </body>

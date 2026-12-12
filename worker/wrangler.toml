@@ -7,6 +7,7 @@ SITE_URL = "https://nathanvanderpool.github.io/HeartOfAMan"
 ALLOWED_ORIGINS = "https://nathanvanderpool.github.io"
 AIRTABLE_BASE = "appIhsyHzVsNDtbJG"      # People base
 AIRTABLE_TABLE = "tblZgT9kXFfLpDkz2"     # "Heart of a Man 2027" table
+INTEREST_TABLE = "tblJPH6GaVlvRPHHS"     # "Heart of a Man next round" table
 CAPACITY = "12"
 PRICE_EARLY = "380"
 PRICE_REGULAR = "450"

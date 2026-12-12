@@ -4,6 +4,7 @@
 // POST /api/stripe-webhook  Stripe tells us a payment succeeded, failed or expired; we update Airtable
 // GET  /api/status          is registration open, how many places are left, and the current price
 // GET  /api/session?id=...  a few safe details for the thank-you page
+// POST /api/interest        "tell me about the next one" sign-ups, saved in a separate Airtable table
 //
 // Secrets (set with `wrangler secret put`): STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, AIRTABLE_TOKEN
 // Plain settings live in wrangler.toml.
@@ -23,6 +24,7 @@ export default {
       if (url.pathname === '/api/register' && request.method === 'POST') return json(await register(request, env), cors(env, origin));
       if (url.pathname === '/api/status' && request.method === 'GET') return json(await status(env), cors(env, origin));
       if (url.pathname === '/api/session' && request.method === 'GET') return json(await sessionInfo(url, env), cors(env, origin));
+      if (url.pathname === '/api/interest' && request.method === 'POST') return json(await interest(request, env), cors(env, origin));
       return new Response('Not found', { status: 404 });
     } catch (err) {
       if (!(err && err.public)) console.error(err && err.stack || err);
@@ -68,6 +70,8 @@ async function status(env) {
 
 const INVITED = ['Nathan', 'James', 'Gabriel', 'Someone else', 'No invitation'];
 const SUPPORT = ['No', 'In therapy or counseling', 'Going through something hard', 'Rather talk in person'];
+const SPONSOR = [0, 50, 100, 190]; // optional extra to help another man come
+const VIA = ['nathan', 'james', 'gabriel'];
 
 async function register(request, env) {
   let d;
@@ -81,6 +85,8 @@ async function register(request, env) {
   const invitedName = clean(d.invitedName, 120), note = clean(d.note, 2000, true);
   const drawing = clean(d.drawing, 3000, true), body = clean(d.body, 2000, true);
   const support = SUPPORT.includes(d.support) ? d.support : '';
+  const sponsor = SPONSOR.includes(Number(d.sponsor)) ? Number(d.sponsor) : 0;
+  const via = VIA.includes(String(d.via || '').toLowerCase()) ? String(d.via).toLowerCase() : '';
   if (!name || !phone || !invitedBy) throw publicError('Please fill in your name, phone, and who invited you.', 400);
   if (!drawing || !support) throw publicError('Please answer the two short questions about you.', 400);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw publicError('Please check your email address.', 400);
@@ -106,6 +112,8 @@ async function register(request, env) {
       "What's drawing you": drawing,
       'Support right now': support,
       'Body and movement': body,
+      'Sponsor gift (EUR)': sponsor || null,
+      'Came via link': via,
       'Anything we should know': note,
       'Agreed to terms': true,
       'Registered at': new Date().toISOString(),
@@ -123,6 +131,7 @@ async function register(request, env) {
   form.set('client_reference_id', recordId);
   form.set('metadata[record_id]', recordId);
   form.set('metadata[event]', 'heart-of-a-man-2027');
+  form.set('metadata[sponsor]', String(sponsor));
   form.set('payment_intent_data[description]', `${EVENT_NAME} · ${price.tier} · ${name}`);
   form.set('payment_intent_data[metadata][record_id]', recordId);
   form.set('line_items[0][quantity]', '1');
@@ -130,6 +139,13 @@ async function register(request, env) {
   form.set('line_items[0][price_data][unit_amount]', String(price.euros * 100));
   form.set('line_items[0][price_data][product_data][name]', 'The Heart of a Man · one place');
   form.set('line_items[0][price_data][product_data][description]', `Men's retreat weekend in Bonn, February 19–21, 2027 (${price.tier.toLowerCase()} price)`);
+  if (sponsor) {
+    form.set('line_items[1][quantity]', '1');
+    form.set('line_items[1][price_data][currency]', 'eur');
+    form.set('line_items[1][price_data][unit_amount]', String(sponsor * 100));
+    form.set('line_items[1][price_data][product_data][name]', 'Help another man come');
+    form.set('line_items[1][price_data][product_data][description]', 'Toward a place for a man who could not otherwise afford it');
+  }
   form.set('success_url', `${site}/thanks.html?session_id={CHECKOUT_SESSION_ID}`);
   form.set('cancel_url', `${site}/#register`);
   form.set('expires_at', String(Math.floor(Date.now() / 1000) + 30 * 60));
@@ -151,15 +167,17 @@ async function webhook(request, env) {
   const recordId = s && s.metadata && s.metadata.record_id;
   if (!recordId || (s.metadata.event !== 'heart-of-a-man-2027')) return new Response('ignored', { status: 200 });
 
+  const gift = Number(s.metadata.sponsor || 0);
+  const placeAmount = s.amount_total != null ? (s.amount_total - gift * 100) / 100 : null;
   let fields = null;
   switch (event.type) {
     case 'checkout.session.completed':
       fields = s.payment_status === 'paid'
-        ? { 'Status': 'Paid', 'Amount (EUR)': s.amount_total / 100, 'Payment reference': s.payment_intent || s.id }
+        ? { 'Status': 'Paid', 'Amount (EUR)': placeAmount, 'Payment reference': s.payment_intent || s.id }
         : { 'Status': 'Pending payment', 'Payment reference': s.payment_intent || s.id }; // SEPA: still clearing, place stays held
       break;
     case 'checkout.session.async_payment_succeeded':
-      fields = { 'Status': 'Paid', 'Amount (EUR)': s.amount_total / 100, 'Payment reference': s.payment_intent || s.id };
+      fields = { 'Status': 'Paid', 'Amount (EUR)': placeAmount, 'Payment reference': s.payment_intent || s.id };
       break;
     case 'checkout.session.async_payment_failed':
       fields = { 'Status': 'Payment failed' };
@@ -191,6 +209,23 @@ function timingSafeEqual(a, b) {
   return r === 0;
 }
 
+// ---------- next-round interest ----------
+
+async function interest(request, env) {
+  let d;
+  try { d = await request.json(); } catch { throw publicError('Please fill in the form again.', 400); }
+  if (d.website) return { ok: true };
+  const name = clean(d.name, 120), email = clean(d.email, 200).toLowerCase(), city = clean(d.city, 120);
+  const via = VIA.includes(String(d.via || '').toLowerCase()) ? String(d.via).toLowerCase() : '';
+  if (!name) throw publicError('Please tell us your name.', 400);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw publicError('Please check your email address.', 400);
+  if (d.consent !== true) throw publicError('Please tick the box so we may write to you.', 400);
+  await airtable(env, 'POST', '', { typecast: true, records: [{ fields: {
+    'Name': name, 'Email': email, 'City': city, 'Came via link': via, 'Signed up at': new Date().toISOString()
+  } }] }, env.INTEREST_TABLE);
+  return { ok: true };
+}
+
 // ---------- thank-you page ----------
 
 async function sessionInfo(url, env) {
@@ -209,8 +244,8 @@ async function sessionInfo(url, env) {
 
 // ---------- helpers ----------
 
-async function airtable(env, method, path, body) {
-  const r = await fetch(`https://api.airtable.com/v0/${env.AIRTABLE_BASE}/${env.AIRTABLE_TABLE}${path}`, {
+async function airtable(env, method, path, body, table) {
+  const r = await fetch(`https://api.airtable.com/v0/${env.AIRTABLE_BASE}/${table || env.AIRTABLE_TABLE}${path}`, {
     method,
     headers: { 'authorization': `Bearer ${env.AIRTABLE_TOKEN}`, 'content-type': 'application/json' },
     body: body ? JSON.stringify(body) : undefined
