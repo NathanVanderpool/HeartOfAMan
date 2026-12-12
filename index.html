@@ -226,8 +226,8 @@
 <section id="register" class="band">
   <div class="wrap section stack" style="gap:48px">
     <img class="room" src="images/Room.jpeg" alt="A circle of chairs in the room where we held our Berlin retreat">
-    <div class="split">
-      <div class="stack" style="gap:20px">
+    <div class="split reg-grid">
+      <div class="intro stack" style="gap:20px">
         <p class="eyebrow">Join us</p>
         <h2>If something in you said yes while reading this, trust it.</h2>
         <p class="body">Most of the men in this circle are coming because one of us invited them. If that's you, register here and pay, and your place is confirmed right away.</p>
@@ -236,7 +236,7 @@
         <p class="price-line">Questions? Write to <a href="mailto:nathanvanderpoolphd@gmail.com">nathanvanderpoolphd@gmail.com</a> or message Nathan on WhatsApp or Telegram at +49 176 54622093.</p>
       </div>
 
-      <div>
+      <div class="formcol">
         <div id="soldout" class="soldout" hidden>All twelve places are taken. If you'd like to hear if a place opens up, write to <a href="mailto:nathanvanderpoolphd@gmail.com?subject=The%20Heart%20of%20a%20Man%20waiting%20list">nathanvanderpoolphd@gmail.com</a>.</div>
         <p class="left-form" data-places hidden></p>
         <form id="reg" class="reg" novalidate>
@@ -293,25 +293,25 @@
           <p class="price-line">You'll pay securely through Stripe. Card, Apple Pay, Google Pay and SEPA work. You can cancel for a full refund until February 5, 2027.</p>
         </form>
       </div>
+      <div id="next" class="nextcol stack">
+        <p class="eyebrow">Can't make it this time?</p>
+        <h3>We'll tell you about the next one</h3>
+        <p class="body">Leave your name and email, and we'll write to you when the next Heart of a Man is planned. Nothing else, and you can say stop at any time.</p>
+        <form id="interest" class="reg inline" novalidate>
+        <div class="row3">
+          <div class="field"><label for="iname">Name</label><input id="iname" name="name" type="text" autocomplete="name" maxlength="120" required></div>
+          <div class="field"><label for="iemail">Email</label><input id="iemail" name="email" type="email" autocomplete="email" maxlength="200" required></div>
+          <div class="field"><label for="icity">City <span class="opt">(optional)</span></label><input id="icity" name="city" type="text" autocomplete="address-level2" maxlength="120"></div>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="iwebsite">Leave this empty</label><input id="iwebsite" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <label class="check"><input type="checkbox" id="iconsent" name="consent"><span>Yes, you may email me about the next Heart of a Man. (<a href="privacy.html" target="_blank">Privacy policy</a>)</span></label>
+        <div><button class="btn btn-ghost" type="submit" id="isubmit">Keep me posted</button></div>
+        <p class="form-msg" id="imsg" role="status" aria-live="polite"></p>
+      </form>
+      </div>
+
     </div>
   </div>
-</section>
-
-<section id="next" class="wrap section narrow stack" style="gap:20px">
-  <p class="eyebrow">Can't make it this time?</p>
-  <h2>We'll tell you about the next one</h2>
-  <p class="body">Leave your name and email, and we'll write to you when the next Heart of a Man is planned. Nothing else, and you can say stop at any time.</p>
-  <form id="interest" class="reg inline" novalidate>
-    <div class="row3">
-      <div class="field"><label for="iname">Name</label><input id="iname" name="name" type="text" autocomplete="name" maxlength="120" required></div>
-      <div class="field"><label for="iemail">Email</label><input id="iemail" name="email" type="email" autocomplete="email" maxlength="200" required></div>
-      <div class="field"><label for="icity">City <span class="opt">(optional)</span></label><input id="icity" name="city" type="text" autocomplete="address-level2" maxlength="120"></div>
-    </div>
-    <div class="hp" aria-hidden="true"><label for="iwebsite">Leave this empty</label><input id="iwebsite" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-    <label class="check"><input type="checkbox" id="iconsent" name="consent"><span>Yes, you may email me about the next Heart of a Man. (<a href="privacy.html" target="_blank">Privacy policy</a>)</span></label>
-    <div><button class="btn btn-ghost" type="submit" id="isubmit">Keep me posted</button></div>
-    <p class="form-msg" id="imsg" role="status" aria-live="polite"></p>
-  </form>
 </section>
 </main>
 
