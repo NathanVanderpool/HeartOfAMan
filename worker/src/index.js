@@ -70,7 +70,6 @@ async function status(env) {
 
 const INVITED = ['Nathan', 'James', 'Gabriel', 'Someone else', 'No invitation'];
 const SUPPORT = ['No', 'In therapy or counseling', 'Going through something hard', 'Rather talk in person'];
-const SPONSOR = [0, 50, 100, 190]; // optional extra to help another man come
 const VIA = ['nathan', 'james', 'gabriel'];
 
 async function register(request, env) {
@@ -85,7 +84,8 @@ async function register(request, env) {
   const invitedName = clean(d.invitedName, 120), note = clean(d.note, 2000, true);
   const drawing = clean(d.drawing, 3000, true), body = clean(d.body, 2000, true);
   const support = SUPPORT.includes(d.support) ? d.support : '';
-  const sponsor = SPONSOR.includes(Number(d.sponsor)) ? Number(d.sponsor) : 0;
+  const sponsorRaw = Math.round(Number(d.sponsor) || 0);
+  const sponsor = sponsorRaw >= 5 && sponsorRaw <= 1000 ? sponsorRaw : 0; // preset or own amount, €5 to €1,000
   const via = VIA.includes(String(d.via || '').toLowerCase()) ? String(d.via).toLowerCase() : '';
   if (!name || !phone || !invitedBy) throw publicError('Please fill in your name, phone, and who invited you.', 400);
   if (!drawing || !support) throw publicError('Please answer the two short questions about you.', 400);

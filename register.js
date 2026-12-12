@@ -21,12 +21,24 @@
   var EARLY_BIRD_END = Date.parse('2027-01-16T00:00:00+01:00');
   var price = Date.now() < EARLY_BIRD_END ? 380 : 450;
   var sponsorSel = document.getElementById('sponsor');
-  function setPriceLabel(p) {
-    var gift = sponsorSel ? Number(sponsorSel.value) || 0 : 0;
-    btn.textContent = 'Register and pay €' + (p + gift);
+  var sponsorOther = document.getElementById('sponsorOther');
+  var sponsorOtherWrap = document.getElementById('sponsorOtherWrap');
+  function giftAmount() {
+    if (!sponsorSel) return 0;
+    if (sponsorSel.value === 'other') {
+      var v = Math.round(Number(sponsorOther.value));
+      return isFinite(v) && v > 0 ? Math.min(v, 1000) : 0;
+    }
+    return Number(sponsorSel.value) || 0;
   }
+  function setPriceLabel(p) { btn.textContent = 'Register and pay €' + (p + giftAmount()); }
   setPriceLabel(price);
-  if (sponsorSel) sponsorSel.addEventListener('change', function () { setPriceLabel(price); });
+  if (sponsorSel) sponsorSel.addEventListener('change', function () {
+    sponsorOtherWrap.hidden = sponsorSel.value !== 'other';
+    if (!sponsorOtherWrap.hidden) sponsorOther.focus();
+    setPriceLabel(price);
+  });
+  if (sponsorOther) sponsorOther.addEventListener('input', function () { setPriceLabel(price); });
 
   // Early bird: count down in the last three weeks, then show the regular price only.
   var daysLeft = Math.ceil((EARLY_BIRD_END - Date.now()) / 86400000);
@@ -76,7 +88,7 @@
       drawing: form.drawing.value.trim(),
       support: form.support.value,
       body: form.body.value.trim(),
-      sponsor: sponsorSel ? Number(sponsorSel.value) || 0 : 0,
+      sponsor: giftAmount(),
       via: VIA[via] ? via : '',
       terms: form.terms.checked,
       website: form.website.value
@@ -84,6 +96,7 @@
     if (!d.name || !d.email || !d.phone || !d.invitedBy) { say('Please fill in your name, email, phone, and who invited you.', true); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { say('Please check your email address.', true); return; }
     if (!d.drawing || !d.support) { say('Please answer the two short questions about you.', true); return; }
+    if (sponsorSel && sponsorSel.value === 'other' && d.sponsor > 0 && d.sponsor < 5) { say('Please enter at least €5, or choose "Not this time".', true); return; }
     if (!d.terms) { say('Please tick the box to confirm you have read the terms.', true); return; }
 
     btn.disabled = true;
