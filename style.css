@@ -77,6 +77,8 @@ p{margin:0}
 .quotes blockquote{margin:0;font-family:var(--serif);font-style:italic;font-size:26px;line-height:1.4;color:var(--cream)}
 .quotes blockquote p + p{margin-top:16px}
 .quotes figcaption{font-size:15px;color:var(--amber)}
+.quotes figcaption.who{display:flex;align-items:center;gap:14px}
+.quotes figcaption.who img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none}
 
 /* Facilitators */
 .people{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
