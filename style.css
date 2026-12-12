@@ -15,7 +15,7 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none !important}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;background:var(--bg);color:var(--cream);font-family:var(--sans);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
 a{color:var(--amber-hi)}a:hover{color:var(--cream)}
 img{max-width:100%;display:block}
@@ -36,7 +36,11 @@ p{margin:0}
 .btn-ghost{background:transparent;color:var(--cream-2);border:1px solid #5a5446;font-weight:500}
 .btn-ghost:hover{background:transparent;border-color:var(--cream);color:var(--cream)}
 
-/* Header */
+/* Header: the top bar stays in view while you scroll */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(19,18,16,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.topbar.scrolled{border-bottom-color:var(--line)}
+.topbar .site-header{padding-top:18px;padding-bottom:18px}
+
 .site-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:28px;padding-bottom:28px}
 .brand{display:flex;align-items:center;gap:12px;color:var(--cream);text-decoration:none;font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:.02em}
 .brand:hover{color:var(--cream)}
@@ -179,7 +183,13 @@ details.more p{margin-top:12px;line-height:1.7}
   .hero h1{font-size:64px}
   .hero .lede{font-size:23px}
   h2{font-size:38px}
+  html{scroll-padding-top:120px}
+  .topbar .site-header{padding-top:12px;padding-bottom:10px;gap:10px}
+  .topbar .nav{width:100%;gap:22px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px;white-space:nowrap}
+  .topbar .nav::-webkit-scrollbar{display:none}
+  .topbar .nav .pill{padding:6px 14px;order:-1}
   .nav a:not(.pill){display:none}
+  .topbar .nav a:not(.pill){display:inline}
   .section{padding-top:72px;padding-bottom:72px}
   .after .big{font-size:30px}
   .faq summary{font-size:21px}

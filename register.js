@@ -2,6 +2,10 @@
 // It sends the form to the small Cloudflare worker in /worker, which saves the row in Airtable
 // and opens a Stripe checkout. Change API_BASE if the worker lives at a different address.
 (function () {
+  // Give the floating top bar a thin line once the page is scrolled.
+  var bar = document.querySelector('.topbar');
+  if (bar) { var onScroll = function () { bar.classList.toggle('scrolled', window.scrollY > 8); }; window.addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
+
   var API_BASE = 'https://heart-of-a-man.agapic.workers.dev';
 
   var form = document.getElementById('reg');
