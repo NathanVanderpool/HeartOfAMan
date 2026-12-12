@@ -58,7 +58,7 @@ p{margin:0}
 .hero{padding-bottom:72px}
 .circle-photo{margin:0 auto;padding-bottom:96px;display:flex;flex-direction:column;gap:12px}
 .circle-photo img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:16px}
-.circle-photo figcaption{font-size:14px;color:var(--faint)}
+.circle-photo figcaption{font-size:14px;color:var(--faint);text-align:center}
 
 /* Sections */
 .section{padding-top:96px;padding-bottom:96px}
