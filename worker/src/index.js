@@ -67,6 +67,7 @@ async function status(env) {
 // ---------- registration ----------
 
 const INVITED = ['Nathan', 'James', 'Gabriel', 'Someone else', 'No invitation'];
+const SUPPORT = ['No', 'In therapy or counseling', 'Going through something hard', 'Rather talk in person'];
 
 async function register(request, env) {
   let d;
@@ -78,7 +79,10 @@ async function register(request, env) {
   const name = clean(d.name, 120), email = clean(d.email, 200).toLowerCase(), phone = clean(d.phone, 40);
   const invitedBy = INVITED.includes(d.invitedBy) ? d.invitedBy : '';
   const invitedName = clean(d.invitedName, 120), note = clean(d.note, 2000, true);
+  const drawing = clean(d.drawing, 3000, true), body = clean(d.body, 2000, true);
+  const support = SUPPORT.includes(d.support) ? d.support : '';
   if (!name || !phone || !invitedBy) throw publicError('Please fill in your name, phone, and who invited you.', 400);
+  if (!drawing || !support) throw publicError('Please answer the two short questions about you.', 400);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw publicError('Please check your email address.', 400);
   if (d.terms !== true) throw publicError('Please confirm you have read the terms.', 400);
 
@@ -99,6 +103,9 @@ async function register(request, env) {
       'Fit call needed': fitCall,
       'Price tier': price.tier,
       'Amount (EUR)': price.euros,
+      "What's drawing you": drawing,
+      'Support right now': support,
+      'Body and movement': body,
       'Anything we should know': note,
       'Agreed to terms': true,
       'Registered at': new Date().toISOString(),
@@ -122,7 +129,7 @@ async function register(request, env) {
   form.set('line_items[0][price_data][currency]', 'eur');
   form.set('line_items[0][price_data][unit_amount]', String(price.euros * 100));
   form.set('line_items[0][price_data][product_data][name]', 'The Heart of a Man · one place');
-  form.set('line_items[0][price_data][product_data][description]', `Men's retreat in Bonn, February 19–21, 2027 (${price.tier.toLowerCase()} price)`);
+  form.set('line_items[0][price_data][product_data][description]', `Men's retreat weekend in Bonn, February 19–21, 2027 (${price.tier.toLowerCase()} price)`);
   form.set('success_url', `${site}/thanks.html?session_id={CHECKOUT_SESSION_ID}`);
   form.set('cancel_url', `${site}/#register`);
   form.set('expires_at', String(Math.floor(Date.now() / 1000) + 30 * 60));
