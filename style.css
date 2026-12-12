@@ -54,6 +54,12 @@ p{margin:0}
 .hero .lede{max-width:640px;font-family:var(--serif);font-style:italic;font-size:28px;line-height:1.4;color:var(--cream-2)}
 .hero .actions{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:8px}
 
+/* Group photo under the hero */
+.hero{padding-bottom:72px}
+.circle-photo{margin:0 auto;padding-bottom:96px;display:flex;flex-direction:column;gap:12px}
+.circle-photo img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:16px}
+.circle-photo figcaption{font-size:14px;color:var(--faint)}
+
 /* Sections */
 .section{padding-top:120px;padding-bottom:120px}
 .invite{padding-top:40px;padding-bottom:120px;gap:24px}
@@ -122,7 +128,8 @@ form.reg{display:flex;flex-direction:column;gap:20px}
 
 @media (max-width:720px){
   .wrap{padding-left:24px;padding-right:24px}
-  .hero{padding-top:72px;padding-bottom:96px}
+  .hero{padding-top:72px;padding-bottom:56px}
+  .circle-photo{padding-bottom:72px}
   .hero h1{font-size:64px}
   .hero .lede{font-size:23px}
   h2{font-size:38px}
