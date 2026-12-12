@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>You're registered · The Heart of a Man</title>
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap site-header">
+  <a class="brand" href="./">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="13" stroke="#c9913a"/><circle cx="14" cy="14" r="8" stroke="#c9913a" opacity=".6"/><circle cx="14" cy="14" r="3" fill="#c9913a"/></svg>
+    The Heart of a Man
+  </a>
+</header>
+<main class="wrap doc">
+  <p class="eyebrow">February 19–21, 2027 · Bonn</p>
+  <h1 id="title">Thank you. Your place is held.</h1>
+  <p id="lead">Your payment went through, and Stripe will send you a receipt by email.</p>
+  <p id="sepa" hidden>You paid by bank debit (SEPA), which takes a few working days to clear. Your place is held in the meantime, and we'll only be in touch if something goes wrong.</p>
+  <p id="call" hidden>Because you found the retreat on your own, one of us will get in touch in the next few days to set up a short call. If it turns out the retreat isn't a good fit, we'll refund your payment in full.</p>
+  <p>We'll write to you once the venue in Bonn is confirmed, and again with practical details in the week before the retreat. If you have a question before then, write to <a href="mailto:nathanvanderpoolphd@gmail.com">nathanvanderpoolphd@gmail.com</a> or message Nathan on WhatsApp or Telegram at +49 176 54622093.</p>
+  <p>We're glad you're coming.</p>
+  <p style="margin-top:32px">Nathan, James, and Gabriel</p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span style="font-family:var(--serif);font-size:20px;color:var(--cream)">The Heart of a Man</span>
+    <nav aria-label="Legal"><a href="terms.html">Terms &amp; refunds</a><a href="privacy.html">Privacy</a><a href="impressum.html">Impressum</a></nav>
+  </div>
+</footer>
+<script>
+(function () {
+  var API_BASE = 'https://heart-of-a-man.agapic.workers.dev';
+  var id = new URLSearchParams(location.search).get('session_id');
+  if (!id) return;
+  fetch(API_BASE + '/api/session?id=' + encodeURIComponent(id)).then(function (r) { return r.json(); }).then(function (s) {
+    if (!s || !s.ok) return;
+    if (s.firstName) document.getElementById('title').textContent = 'Thank you, ' + s.firstName + '. Your place is held.';
+    if (s.paymentStatus === 'unpaid') { document.getElementById('lead').hidden = true; document.getElementById('sepa').hidden = false; }
+    if (s.fitCall) document.getElementById('call').hidden = false;
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>

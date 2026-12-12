@@ -1,0 +1,20 @@
+name = "heart-of-a-man"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+SITE_URL = "https://nathanvanderpool.github.io/HeartOfAMan"
+ALLOWED_ORIGINS = "https://nathanvanderpool.github.io"
+AIRTABLE_BASE = "appIhsyHzVsNDtbJG"      # People base
+AIRTABLE_TABLE = "tblZgT9kXFfLpDkz2"     # "Heart of a Man 2027" table
+CAPACITY = "12"
+PRICE_EARLY = "380"
+PRICE_REGULAR = "450"
+EARLY_BIRD_ENDS = "2027-01-16T00:00:00+01:00"     # early bird runs through January 15, Berlin time
+REGISTRATION_CLOSES = "2027-02-19T09:00:00+01:00"
+REGISTRATION_OPEN = "true"                        # set to "false" to close registration by hand
+
+# Secrets, set once with:
+#   wrangler secret put STRIPE_SECRET_KEY
+#   wrangler secret put STRIPE_WEBHOOK_SECRET
+#   wrangler secret put AIRTABLE_TOKEN

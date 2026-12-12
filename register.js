@@ -1,0 +1,71 @@
+// Registration form for The Heart of a Man.
+// It sends the form to the small Cloudflare worker in /worker, which saves the row in Airtable
+// and opens a Stripe checkout. Change API_BASE if the worker lives at a different address.
+(function () {
+  var API_BASE = 'https://heart-of-a-man.agapic.workers.dev';
+
+  var form = document.getElementById('reg');
+  var btn = document.getElementById('submit');
+  var msg = document.getElementById('msg');
+  var invitedBy = document.getElementById('invitedBy');
+  var invitedNameWrap = document.getElementById('invitedNameWrap');
+  var callNote = document.getElementById('callNote');
+  var soldout = document.getElementById('soldout');
+  if (!form) return;
+
+  // Early bird runs until the end of January 15, 2027, Berlin time. The worker decides the real price.
+  var EARLY_BIRD_END = Date.parse('2027-01-16T00:00:00+01:00');
+  var price = Date.now() < EARLY_BIRD_END ? 380 : 450;
+  function setPriceLabel(p) { btn.textContent = 'Register and pay €' + p; }
+  setPriceLabel(price);
+
+  fetch(API_BASE + '/api/status').then(function (r) { return r.json(); }).then(function (s) {
+    if (s && typeof s.price === 'number') { price = s.price; setPriceLabel(price); }
+    if (s && s.open === false) { form.hidden = true; soldout.hidden = false; }
+  }).catch(function () { /* keep the form usable if the status check fails */ });
+
+  invitedBy.addEventListener('change', function () {
+    invitedNameWrap.hidden = invitedBy.value !== 'Someone else';
+    callNote.hidden = invitedBy.value !== 'No invitation';
+  });
+
+  function say(text, isError) {
+    msg.textContent = text;
+    msg.className = 'form-msg' + (isError ? ' err' : '');
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var d = {
+      name: form.name.value.trim(),
+      email: form.email.value.trim(),
+      phone: form.phone.value.trim(),
+      invitedBy: invitedBy.value,
+      invitedName: form.invitedName.value.trim(),
+      note: form.note.value.trim(),
+      terms: form.terms.checked,
+      website: form.website.value
+    };
+    if (!d.name || !d.email || !d.phone || !d.invitedBy) { say('Please fill in your name, email, phone, and who invited you.', true); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { say('Please check your email address.', true); return; }
+    if (!d.terms) { say('Please tick the box to confirm you have read the terms.', true); return; }
+
+    btn.disabled = true;
+    say('Taking you to the payment page…');
+    fetch(API_BASE + '/api/register', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(d)
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (res.ok && res.j.url) { window.location.href = res.j.url; return; }
+        if (res.j && res.j.soldOut) { form.hidden = true; soldout.hidden = false; return; }
+        btn.disabled = false;
+        say((res.j && res.j.error) || 'Something went wrong. Please try again, or write to nathanvanderpoolphd@gmail.com.', true);
+      })
+      .catch(function () {
+        btn.disabled = false;
+        say('We could not reach the registration server. Please try again in a minute, or write to nathanvanderpoolphd@gmail.com.', true);
+      });
+  });
+})();
