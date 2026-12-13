@@ -51,16 +51,16 @@ p{margin:0}
 .nav .pill:hover{color:var(--cream);border-color:var(--cream)}
 
 /* Hero */
-.hero{position:relative;overflow:hidden;padding-top:120px;padding-bottom:140px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:32px}
+.hero{position:relative;overflow:hidden;padding-top:72px;padding-bottom:140px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px}
 .hero .rings{position:absolute;top:20px;left:50%;transform:translateX(-50%);opacity:.22;pointer-events:none;width:560px;height:560px}
 .hero > *:not(.rings){position:relative}
-.hero h1{font-size:104px;line-height:1;letter-spacing:-.01em}
+.hero h1{font-size:96px;line-height:1;letter-spacing:-.01em}
 .hero .lede{max-width:640px;font-family:var(--serif);font-style:italic;font-size:28px;line-height:1.4;color:var(--cream-2)}
 .hero .actions{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:8px}
 
 /* Group photo under the hero */
-.hero{padding-bottom:72px}
-.circle-photo{margin:0 auto;padding-bottom:96px;display:flex;flex-direction:column;gap:12px}
+.hero{padding-bottom:48px}
+.circle-photo{margin:0 auto;padding-bottom:48px;display:flex;flex-direction:column;gap:12px}
 .circle-photo img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:16px}
 .circle-photo figcaption{font-size:14px;color:var(--faint);text-align:center}
 
@@ -99,7 +99,7 @@ p{margin:0}
 .note{margin-top:48px;padding:24px 28px;border:1px solid var(--line);border-radius:12px;font-size:16px;color:var(--muted)}
 
 /* Join + form */
-.room{width:100%;aspect-ratio:21/8;object-fit:cover;border-radius:16px}
+.room{width:100%;aspect-ratio:21/6;object-fit:cover;object-position:center 60%;border-radius:16px}
 form.reg{display:flex;flex-direction:column;gap:20px}
 .field{display:flex;flex-direction:column;gap:8px}
 .field label,.field legend{font-size:15px;font-weight:500;color:var(--cream)}
@@ -216,6 +216,15 @@ form.reg.inline{gap:16px}
 
 .join-head{max-width:760px;margin-bottom:-16px}
 
+/* Short quote under the photo */
+.top-quote{max-width:820px;margin:0 auto;padding-bottom:96px;text-align:center}
+.top-quote blockquote{margin:0;font-family:var(--serif);font-style:italic;font-size:30px;line-height:1.35;color:var(--cream)}
+.top-quote .who-said{margin-top:14px;font-size:15px;color:var(--amber)}
+
+/* Form blocks */
+fieldset.block{margin:0;padding:24px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.015);display:flex;flex-direction:column;gap:20px;min-width:0}
+fieldset.block legend{padding:0 8px;margin-left:-8px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber)}
+
 /* Footer */
 .site-footer{border-top:1px solid var(--line)}
 .site-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:40px;padding-bottom:40px;font-size:14px;color:var(--faint)}
@@ -235,7 +244,7 @@ form.reg.inline{gap:16px}
 
 @media (max-width:720px){
   .wrap{padding-left:24px;padding-right:24px}
-  .hero{padding-top:72px;padding-bottom:56px}
+  .hero{padding-top:48px;padding-bottom:40px}
   .circle-photo{padding-bottom:72px}
   .hero h1{font-size:64px}
   .hero .lede{font-size:23px}
@@ -256,6 +265,9 @@ form.reg.inline{gap:16px}
   .faq summary{font-size:21px}
   .timeline .day{font-size:21px}
   .card{padding:28px}
-  .room{aspect-ratio:4/3}
+  .room{aspect-ratio:16/9}
+  .top-quote{padding-bottom:72px}
+  .top-quote blockquote{font-size:23px}
+  fieldset.block{padding:18px}
   .doc h1{font-size:42px}
 }
